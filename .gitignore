@@ -1,0 +1,26 @@
+# Dependencies and generated build output
+**/node_modules/
+**/target/
+**/bin/
+**/obj/
+**/dist/
+
+# Local tooling and IDE state
+.tools/
+.maven-user-home/
+**/.metadata/
+.idea/
+.vscode/
+
+# Runtime files and local credentials
+*.log
+*.out
+*.err
+*.pid
+cookies.txt
+.env
+.env.*
+
+# Operating-system files
+.DS_Store
+Thumbs.db

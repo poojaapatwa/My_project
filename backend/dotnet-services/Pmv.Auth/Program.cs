@@ -1,0 +1,17 @@
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
+using Pmv.Shared;
+
+var builder=WebApplication.CreateBuilder(args);
+builder.WebHost.UseUrls("http://localhost:8081");
+builder.Services.AddDbContext<PmvDbContext>(o=>o.UseMySql(builder.Configuration.GetConnectionString("PickMyVenue"),ServerVersion.AutoDetect(builder.Configuration.GetConnectionString("PickMyVenue"))));
+builder.Services.AddSingleton<JwtService>(); builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(o=>{o.MapInboundClaims=false;o.TokenValidationParameters=new JwtService(builder.Configuration).ValidationParameters;}); builder.Services.AddAuthorization();
+builder.Services.AddCors(o=>o.AddDefaultPolicy(p=>p.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod().AllowCredentials()));
+var app=builder.Build(); app.UseCors(); app.UseAuthentication(); app.UseAuthorization();
+var auth=app.MapGroup("/api/auth");
+auth.MapPost("/register", async (User user,PmvDbContext db) => { if(string.IsNullOrWhiteSpace(user.username)) return Results.BadRequest(new{message="Username is required"}); if(await db.Users.AnyAsync(x=>x.username==user.username.Trim())) return Results.BadRequest(new{message="Username is already taken"}); if(!string.IsNullOrWhiteSpace(user.email)&&await db.Users.AnyAsync(x=>x.email==user.email.Trim())) return Results.BadRequest(new{message="Email address is already registered"}); if(string.IsNullOrWhiteSpace(user.contactnumber)||!System.Text.RegularExpressions.Regex.IsMatch(user.contactnumber,"^\\d{10}$")) return Results.BadRequest(new{message="Contact number must be exactly 10 digits"}); if(!string.IsNullOrEmpty(user.password)) user.password=BCrypt.Net.BCrypt.HashPassword(user.password); user.roleid??=2; db.Users.Add(user); await db.SaveChangesAsync(); user.password=null; return Results.Created("/api/auth/me",new{message="User registered successfully",user}); });
+auth.MapPost("/login", async (LoginRequest request,HttpResponse response,PmvDbContext db,JwtService jwt) => { if(string.IsNullOrWhiteSpace(request.username)||string.IsNullOrWhiteSpace(request.password)) return Results.BadRequest(new{message="Username and password are required"}); var user=await db.Users.FirstOrDefaultAsync(x=>x.username==request.username.Trim()); if(user is null||string.IsNullOrEmpty(user.password)||!BCrypt.Net.BCrypt.Verify(request.password.Trim(),user.password)) return Results.Json(new{message="Invalid username or password"},statusCode:401); var role=user.roleid switch {1=>"ADMIN",3=>"VENDOR",4=>"SERVICE_PROVIDER",_=>"USER"}; var token=jwt.Create(user.username!,role); response.Cookies.Append("jwt",token,new CookieOptions{HttpOnly=true,Secure=false,SameSite=SameSiteMode.Lax,MaxAge=TimeSpan.FromDays(1),Path="/"}); user.password=null; return Results.Ok(new{message="Login successful",token,user}); });
+auth.MapPost("/logout",(HttpResponse response)=>{response.Cookies.Delete("jwt",new CookieOptions{Path="/"});return Results.Ok(new{message="Logged out successfully"});});
+auth.MapGet("/me",async (HttpContext ctx,PmvDbContext db)=>{var name=ctx.User.Identity?.Name; if(string.IsNullOrEmpty(name))return Results.Json(new{message="Not authenticated"},statusCode:401); var user=await db.Users.FirstOrDefaultAsync(x=>x.username==name); if(user is null)return Results.NotFound(new{message="User not found"}); user.password=null;return Results.Ok(user);}).RequireAuthorization();
+app.Run();
+record LoginRequest(string? username,string? password);

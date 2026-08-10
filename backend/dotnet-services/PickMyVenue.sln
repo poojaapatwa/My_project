@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pmv.Shared", "Pmv.Shared\Pmv.Shared.csproj", "{2A3EE251-3433-4E1A-9410-4B7DE1CAB001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pmv.Auth", "Pmv.Auth\Pmv.Auth.csproj", "{2A3EE251-3433-4E1A-9410-4B7DE1CAB002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pmv.Business", "Pmv.Business\Pmv.Business.csproj", "{2A3EE251-3433-4E1A-9410-4B7DE1CAB003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pmv.Transaction", "Pmv.Transaction\Pmv.Transaction.csproj", "{2A3EE251-3433-4E1A-9410-4B7DE1CAB004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Pmv.Gateway", "Pmv.Gateway\Pmv.Gateway.csproj", "{2A3EE251-3433-4E1A-9410-4B7DE1CAB005}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2A3EE251-3433-4E1A-9410-4B7DE1CAB005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+EndGlobal

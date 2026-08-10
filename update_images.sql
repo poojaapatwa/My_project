@@ -1,0 +1,1 @@
+UPDATE venue SET imageurl = 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800' WHERE venueid = 1; UPDATE venue SET imageurl = 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=800' WHERE venueid = 2;

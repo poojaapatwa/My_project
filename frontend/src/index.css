@@ -1,0 +1,164 @@
+/* PickMyVenue - Modern Theme & Layout System */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --pmv-primary: #4f46e5;
+  --pmv-primary-hover: #4338ca;
+  --pmv-secondary: #06b6d4;
+  --pmv-accent: #f59e0b;
+  --pmv-dark: #0f172a;
+  --pmv-light: #f8fafc;
+  --pmv-card-bg: #ffffff;
+  --pmv-border: #e2e8f0;
+  --pmv-text-main: #1e293b;
+  --pmv-text-muted: #64748b;
+  --pmv-radius: 12px;
+  --pmv-shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08);
+  --pmv-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
+  --pmv-shadow-lg: 0 12px 30px -4px rgba(15, 23, 42, 0.12);
+  --sans-font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--sans-font);
+  background-color: #f1f5f9;
+  color: var(--pmv-text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Sidebar Custom Styling */
+.user-sidebar {
+  width: 270px;
+  min-height: calc(100vh - 64px);
+  background: #ffffff;
+  border-right: 1px solid var(--pmv-border);
+  transition: all 0.3s ease;
+}
+
+.user-sidebar .nav-link {
+  color: #475569;
+  font-weight: 500;
+  padding: 0.75rem 1rem;
+  border-radius: var(--pmv-radius);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.2s ease;
+}
+
+.user-sidebar .nav-link:hover {
+  color: var(--pmv-primary);
+  background-color: #f0f5ff;
+}
+
+.user-sidebar .nav-link.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+/* Dashboard Cards */
+.pmv-card {
+  background: #ffffff;
+  border-radius: var(--pmv-radius);
+  border: 1px solid var(--pmv-border);
+  box-shadow: var(--pmv-shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pmv-card:hover {
+  box-shadow: var(--pmv-shadow);
+}
+
+.stat-card {
+  border-radius: var(--pmv-radius);
+  border: none;
+  background: #ffffff;
+  box-shadow: var(--pmv-shadow-sm);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pmv-shadow-lg);
+}
+
+.stat-card .icon-wrapper {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+}
+
+/* Status Badges */
+.badge-status {
+  padding: 0.4em 0.85em;
+  font-weight: 600;
+  font-size: 0.78rem;
+  border-radius: 50rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.badge-confirmed {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.badge-pending {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.badge-completed {
+  background-color: #e0e7ff;
+  color: #4338ca;
+}
+
+.badge-cancelled {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-success {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+/* Star Rating */
+.star-rating {
+  color: #f59e0b;
+}
+
+/* Print Invoice Styling */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .printable-area {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
